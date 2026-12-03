@@ -73,7 +73,7 @@
     "prettier": "^2.8.7",
     "rimraf": "^4.4.1",
     "source-map-loader": "^1.0.2",
-    "typescript": "~5.0.2",
+    "typescript": "~5.9.3",
     "yjs": "^13.5.0"
   },
   "publishConfig": {
