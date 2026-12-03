@@ -132,12 +132,10 @@ def _ingest_solution(history_df: pd.DataFrame, space: Space) -> None:
     with database_proxy.atomic():
         solutions = []
 
-        for _, row in (
-            history_df.groupby("TASK_ID")
-            .apply(lambda x: x.sort_values("SCORE", ascending=False))
-            .reset_index(drop=True)
-            .iterrows()
-        ):
+        sorted_history = history_df.dropna(subset=["TASK_ID"]).sort_values(
+            ["TASK_ID", "SCORE"], ascending=[True, False]
+        )
+        for _, row in sorted_history.iterrows():
             row_config_dict = {
                 k[7:]: v for k, v in row.to_dict().items() if k.startswith("CONFIG_")
             }
