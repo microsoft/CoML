@@ -40,17 +40,13 @@ def insert_cell_below(code: str, metadata: Any = None) -> None:
     else:
         encoded_code = base64.b64encode(code.encode()).decode()
         encoded_metadata = base64.b64encode(json.dumps(metadata).encode()).decode()
-        display(
-            Javascript(
-                f"""
+        display(Javascript(f"""
             const cell = IPython.notebook.insert_cell_below('code');
             cell.set_text(atob("{encoded_code}"));
             cell.metadata.coml = JSON.parse(atob("{encoded_metadata}"));
             cell.focus_cell();
             cell.focus_editor();
-        """
-            )
-        )
+        """))
 
 
 def run_code_in_next_cell(python_code: str, metadata: Any = None) -> None:
@@ -74,17 +70,13 @@ def run_code_in_next_cell(python_code: str, metadata: Any = None) -> None:
     else:
         encoded_code = base64.b64encode(python_code.encode()).decode()
         encoded_metadata = base64.b64encode(json.dumps(metadata).encode()).decode()
-        display(
-            Javascript(
-                f"""
+        display(Javascript(f"""
             const cell = IPython.notebook.insert_cell_below('code');
             cell.set_text(atob("{encoded_code}"));
             cell.metadata.coml = JSON.parse(atob("{encoded_metadata}"));
             cell.focus_cell();
             cell.execute();
-        """
-            )
-        )
+        """))
 
 
 def update_running_cell_metadata(metadata: Any) -> None:
