@@ -142,7 +142,7 @@ skip = '''
 
 [project.optional-dependencies]
 dev = [
-  "pytest<9",
+  "pytest",
   "flake8",
   "pre-commit",
   "black",
